@@ -1,0 +1,243 @@
+╔═════════════════════════════════════════════════════════════════════════════╗
+║                                                                             ║
+║                   ỨNG DỤNG TÍNH TOÁN CHI PHÍ DU LỊCH                       ║
+║                      TRAVEL COST ESTIMATOR                                  ║
+║                                                                             ║
+║                      Sử dụng mẫu thiết kế: STRATEGY PATTERN                ║
+║                                                                             ║
+╚═════════════════════════════════════════════════════════════════════════════╝
+
+📋 THÔNG TIN DỰ ÁN
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+👨‍🎓 Sinh viên thực hiện:
+   - MSSV: 2212499
+   - Họ tên: Phan Ngọc Vy
+   - Môn học: Mẫu Kiểm Thử (Design Patterns & Testing)
+
+🎯 Đề tài: 
+   Ứng dụng tính toán chi phí du lịch (Travel Cost Estimator)
+
+📅 Ngày hoàn thành: Tháng 10/2025
+
+🔗 GitHub Repository:
+   https://github.com/PhanNgocVyMSSV2212499/TinhChiPhiDuLich_StrategyPattern
+  
+
+
+📂 CẤU TRÚC THỨ MỤC
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+2212499_PhanNgocVy_TinhChiPhiDuLich_MTK/
+│
+├── Source/                          # Thư mục chứa mã nguồn
+│   ├── strategy/                    # Package chứa các chiến lược
+│   │   ├── TravelStrategy.java      # Interface chiến lược di chuyển
+│   │   ├── CarTravel.java           # Chiến lược di chuyển bằng xe hơi
+│   │   ├── AirplaneTravel.java      # Chiến lược di chuyển bằng máy bay
+│   │   ├── TrainTravel.java         # Chiến lược di chuyển bằng tàu hỏa
+│   │   ├── AccommodationStrategy.java  # Interface chiến lược chỗ ở
+│   │   ├── BudgetHostel.java        # Nhà nghỉ bình dân
+│   │   ├── LuxuryHostel.java        # Nhà nghỉ cao cấp
+│   │   ├── BudgetHotel.java         # Khách sạn bình dân
+│   │   └── LuxuryHotel.java         # Khách sạn cao cấp
+│   │
+│   ├── model/                       # Package chứa model
+│   │   └── Trip.java                # Model quản lý chuyến đi (Context)
+│   │
+│   └── Main.java                    # Chương trình chính
+│
+├── ThucThi/                         # Thư mục thực thi
+│   ├── run.bat                      # File batch để compile và chạy
+│   └── bin/                         # Thư mục chứa file .class (tự động tạo)
+│
+├── trips.txt                        # File dữ liệu mẫu cho chức năng mở rộng
+│
+└── GitHub_Info.txt                  # File này - thông tin dự án
+
+
+🎨 MẪU THIẾT KẾ: STRATEGY PATTERN
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📐 Sơ đồ lớp:
+
+    ┌─────────────────────┐
+    │  TravelStrategy     │ ◄───────────┐
+    │  <<interface>>      │             │
+    ├─────────────────────┤             │
+    │ + calculateCost()   │             │
+    │ + getVehicleName()  │             │
+    └─────────────────────┘             │
+              △                         │
+              │                         │
+              │ implements              │
+      ┌───────┼───────┐                 │
+      │       │       │                 │
+┌─────┴──┐ ┌──┴────┐ ┌┴─────────┐      │
+│ CarTrv │ │AirTrv │ │TrainTrv  │      │
+└────────┘ └───────┘ └──────────┘      │
+                                        │
+                                        │ uses
+                                        │
+                                  ┌─────┴──────┐
+                                  │    Trip    │
+                                  │  (Context) │
+                                  ├────────────┤
+                                  │ - distance │
+                                  │ - passengers│
+                                  │ - strategy │
+                                  ├────────────┤
+                                  │ + setStrategy()│
+                                  │ + calculateCost()│
+                                  └────────────┘
+
+
+✨ TÍNH NĂNG CHÍNH
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ Chức năng cơ bản:
+   1. Nhập khoảng cách di chuyển (km) và số hành khách
+   2. Chọn phương tiện di chuyển (chiến lược tính chi phí):
+      • 🚗 Xe hơi: chi phí = distance × 0.5 + 10 (phụ phí nhiên liệu)
+      • ✈️ Máy bay: chi phí = (distance × 2.0 + 50) × passengers (có thuế sân bay)
+      • 🚆 Tàu hỏa: chi phí = distance × 0.8 × passengers (giảm 10% nếu ≥ 4 người)
+   3. Chọn loại chỗ ở (chiến lược tính chi phí chỗ ở):
+      • 🏠 Nhà nghỉ Bình dân: 100,000 VNĐ/đêm
+      • ⭐ Nhà nghỉ Cao cấp: 250,000 VNĐ/đêm
+      • 🏨 Khách sạn Bình dân: 300,000 VNĐ/đêm
+      • ⭐⭐ Khách sạn Cao cấp: 800,000 VNĐ/đêm (giảm 5% nếu ≥ 4 người)
+   4. Hiển thị thông tin hành trình và tổng chi phí toàn chuyến đi
+   5. Thay đổi chiến lược di chuyển và chỗ ở trong lúc chạy
+   6. Menu tương tác trực quan
+
+✅ Chức năng mở rộng:
+   • Đọc danh sách chuyến đi từ file trips.txt (khoảng cách, số người, số đêm)
+   • Tự động tính chi phí cho từng chuyến bằng cả 3 phương tiện
+   • So sánh chi phí 4 loại chỗ ở khác nhau
+   • Tính tổng chi phí toàn chuyến đi (di chuyển + chỗ ở)
+
+
+🚀 HƯỚNG DẪN SỬ DỤNG
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📋 Yêu cầu hệ thống:
+   • Java JDK 8 trở lên
+   • Windows OS (có thể chỉnh sửa file .bat cho Linux/Mac)
+
+🔧 Cách chạy chương trình:
+
+   Cách 1: Sử dụng file batch (Đơn giản nhất - Khuyến nghị)
+   ──────────────────────────────────────────────────────
+   1. Mở thư mục ThucThi
+   2. Double-click vào file run.bat
+   3. Chương trình sẽ tự động compile và chạy
+
+   Cách 2: Compile và chạy thủ công
+   ──────────────────────────────────────────────────────
+   1. Mở Command Prompt/PowerShell
+   2. Chuyển đến thư mục gốc dự án
+   3. Compile:
+      javac -encoding UTF-8 -d ThucThi/bin Source/strategy/*.java Source/model/*.java Source/Main.java
+   4. Copy file trips.txt vào ThucThi/bin:
+      copy trips.txt ThucThi\bin\
+   5. Chạy:
+      cd ThucThi/bin
+      java Main
+
+
+📖 HƯỚNG DẪN SỬ DỤNG CHƯƠNG TRÌNH
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Bước 1: Khởi động chương trình
+   • Chạy file run.bat hoặc compile thủ công như hướng dẫn trên
+
+Bước 2: Nhập thông tin chuyến đi
+   • Chọn mục 6 trong menu
+   • Nhập khoảng cách (km)
+   • Nhập số hành khách
+
+Bước 3: Tính chi phí theo phương tiện
+   • Chọn mục 1 để tính bằng xe hơi
+   • Chọn mục 2 để tính bằng máy bay
+   • Chọn mục 3 để tính bằng tàu hỏa
+
+Bước 4: Chọn chỗ ở
+   • Chọn mục 4 để chọn loại chỗ ở
+   • Nhập số đêm nghỉ
+   • Chọn loại hình: Nhà nghỉ hoặc Khách sạn
+   • Chọn tiêu chuẩn: Bình dân hoặc Cao cấp
+
+Bước 5: Xem tổng chi phí toàn chuyến
+   • Chọn mục 5 để xem tổng hợp chi phí (di chuyển + chỗ ở)
+
+Bước 6 (Tùy chọn): Đọc từ file
+   • Chọn mục 7 để đọc danh sách chuyến đi từ file trips.txt
+   • Chương trình sẽ tự động so sánh chi phí tất cả phương tiện và chỗ ở
+
+Bước 7: Thoát
+   • Chọn mục 0 để thoát chương trình
+
+
+📝 ĐỊNH DẠNG FILE trips.txt
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Mỗi dòng chứa 3 số cách nhau bởi dấu cách:
+   <khoảng_cách_km> <số_hành_khách> <số_đêm_nghỉ>
+
+Ví dụ:
+   50 1 2      # Chuyến đi 50km, 1 người, nghỉ 2 đêm
+   200 4 3     # Chuyến đi 200km, 4 người, nghỉ 3 đêm (được giảm giá)
+   1000 2 7    # Chuyến đi dài 1000km, 2 người, nghỉ 7 đêm
+
+Lưu ý:
+   • Dòng bắt đầu bằng # là comment, sẽ bị bỏ qua
+   • Dòng trống cũng bị bỏ qua
+   • File phải đặt trong thư mục gốc hoặc ThucThi/bin
+
+
+🎓 KIẾN THỨC ÁP DỤNG
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ Mẫu thiết kế Strategy Pattern:
+   • Định nghĩa một họ các thuật toán
+   • Đóng gói từng thuật toán
+   • Cho phép chúng thay thế lẫn nhau
+   • Thuật toán độc lập với client sử dụng nó
+
+✅ Các nguyên tắc SOLID:
+   • Single Responsibility Principle: Mỗi class chỉ có 1 nhiệm vụ
+   • Open/Closed Principle: Mở cho mở rộng, đóng cho sửa đổi
+   • Dependency Inversion: Phụ thuộc vào abstraction (interface)
+
+✅ Kỹ thuật lập trình Java:
+   • Interface và Implementation
+   • Polymorphism (đa hình)
+   • Encapsulation (đóng gói)
+   • File I/O (đọc file)
+   • Exception Handling (xử lý ngoại lệ)
+
+
+🛠️ CÔNG NGHỆ SỬ DỤNG
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+• Ngôn ngữ: Java
+• Mẫu thiết kế: Strategy Pattern
+• Lưu trữ dữ liệu: In-memory (không dùng database)
+• Giao diện: Console Application
+• Công cụ: Java JDK, Text Editor/IDE
+
+
+📞 LIÊN HỆ
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Sinh viên: Phan Ngọc Vy
+MSSV: 2212499
+Email: 2212499@dlu.edu.vn
+https://github.com/PhanNgocVyMSSV2212499
+
+═══════════════════════════════════════════════════════════════════════════════
+
+                    🎉 Cảm ơn bạn đã sử dụng ứng dụng! 🎉
+                       Chúc bạn có chuyến đi vui vẻ!
+
+═══════════════════════════════════════════════════════════════════════════════

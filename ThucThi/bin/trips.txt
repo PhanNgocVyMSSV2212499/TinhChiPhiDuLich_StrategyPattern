@@ -1,0 +1,21 @@
+# File dữ liệu mẫu cho chuyến đi du lịch
+# Định dạng: <khoảng_cách_km> <số_hành_khách> <số_đêm_nghỉ>
+# Dòng bắt đầu bằng # là comment, sẽ bị bỏ qua
+
+# Chuyến đi ngắn (1-2 người)
+50 1 2
+100 2 3
+
+# Chuyến đi trung bình
+200 3 4
+350 2 5
+
+# Chuyến đi nhóm (từ 4 người - được giảm giá khi đi tàu và khách sạn cao cấp)
+150 4 3
+300 5 4
+500 6 7
+
+# Chuyến đi dài
+800 2 10
+1000 3 7
+1200 4 5
